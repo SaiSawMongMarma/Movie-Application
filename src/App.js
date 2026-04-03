@@ -1,25 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState, useEffect } from 'react';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+const Card = ({ title }) => {
+  const [hasLiked, setHasLiked] = useState(false);
+
+  useEffect ( () => {
+    console.log(`${title} has been liked: ${hasLiked}`);
+  });
+
+  return(
+  <div className='card'>
+    <h2>{title}</h2>
+    <button onClick={()=> setHasLiked(!hasLiked)}>
+      { hasLiked ? 'Liked' : 'Like'}
+    </button>
+  </div>
+  )
 }
+
+const App = () => {
+
+  return(
+    <div className ='card-container'>
+
+      <Card title="Star Wars" rating={5} isCool={true}/>
+      <Card title="Avatar"/>
+      <Card title="The Lion King"/>
+    </div>
+  )
+}
+
 
 export default App;
